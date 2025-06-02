@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 11:15:14 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/06/02 11:18:14 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/06/02 13:14:58 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,7 @@ int	main(int argc, char *argv[])
 		pthread_mutex_destroy(&philos[i].meal_mutex);
 	pthread_mutex_destroy(&data->print_mutex);
 	pthread_mutex_destroy(&data->death_mutex);
+	pthread_mutex_destroy(&data->satisfied_mutex);
 	free(data->forks);
 	free(philos);
 	free(data);

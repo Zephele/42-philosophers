@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/29 09:54:45 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/06/02 11:40:07 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/06/02 13:13:13 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,13 +38,16 @@ static void	*philo_routine(void *arg)
 	fil = (t_philos *)arg;
 	while (!fil->data->someone_died && !fil->data->simulation_ended)
 	{
-		if (changes_die(fil) || fil->meals_eaten >= fil->data->notepme)
+		if (changes_die(fil) || (fil->data->notepme != -1
+				&& fil->meals_eaten >= fil->data->notepme))
 			break ;
 		philo_think(fil);
-		if (changes_die(fil) || fil->meals_eaten >= fil->data->notepme)
+		if (changes_die(fil) || (fil->data->notepme != -1
+				&& fil->meals_eaten >= fil->data->notepme))
 			break ;
 		taken_fork_eat(fil);
-		if (changes_die(fil) || fil->meals_eaten >= fil->data->notepme)
+		if (changes_die(fil) || (fil->data->notepme != -1
+				&& fil->meals_eaten >= fil->data->notepme))
 			break ;
 		philo_sleep(fil);
 	}
