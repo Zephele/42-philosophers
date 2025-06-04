@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/29 09:54:45 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/06/04 15:00:13 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/06/04 17:06:59 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@ void	philo_move_print(t_philos *fil)
 {
 	long	time;
 
-	time = relative_time(fil->data);
 	pthread_mutex_lock(&fil->data->print_mutex);
+	time = relative_time(fil->data);
 	if (fil->taken_a_fork == 1)
 		ft_printf("%u %d has taken a fork\n", time, fil->id);
 	else if (fil->eating == 1)
@@ -36,7 +36,6 @@ static void	*philo_routine(void *arg)
 	t_philos	*fil;
 
 	fil = (t_philos *)arg;
-	usleep(100);
 	while (!fil->data->someone_died && !fil->data->simulation_ended)
 	{
 		if (changes_die(fil) || (fil->data->notepme != -1
