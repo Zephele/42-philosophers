@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/29 09:54:45 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/06/02 13:13:13 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/06/04 11:57:55 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	philo_move_print(t_philos *fil)
 	time = relative_time(fil->data);
 	pthread_mutex_lock(&fil->data->print_mutex);
 	if (fil->taken_a_fork == 1)
-		ft_printf("%u %d has taken_a_fork\n", time, fil->id);
+		ft_printf("%u %d has taken a fork\n", time, fil->id);
 	else if (fil->eating == 1)
 		ft_printf("%u %d is eating\n", time, fil->id);
 	else if (fil->sleeping == 1)
@@ -36,12 +36,9 @@ static void	*philo_routine(void *arg)
 	t_philos	*fil;
 
 	fil = (t_philos *)arg;
+	usleep(10);
 	while (!fil->data->someone_died && !fil->data->simulation_ended)
 	{
-		if (changes_die(fil) || (fil->data->notepme != -1
-				&& fil->meals_eaten >= fil->data->notepme))
-			break ;
-		philo_think(fil);
 		if (changes_die(fil) || (fil->data->notepme != -1
 				&& fil->meals_eaten >= fil->data->notepme))
 			break ;
@@ -50,6 +47,10 @@ static void	*philo_routine(void *arg)
 				&& fil->meals_eaten >= fil->data->notepme))
 			break ;
 		philo_sleep(fil);
+		if (changes_die(fil) || (fil->data->notepme != -1
+				&& fil->meals_eaten >= fil->data->notepme))
+			break ;
+		philo_think(fil);
 	}
 	return (NULL);
 }

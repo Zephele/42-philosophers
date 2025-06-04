@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 11:12:58 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/06/02 11:16:14 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/06/04 12:46:49 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ typedef struct s_data
 	int				philosophers_satisfied;
 	pthread_mutex_t	satisfied_mutex;
 	int				simulation_ended;
+	int				atoierror;
 }	t_data;
 
 typedef struct s_philos
@@ -53,9 +54,11 @@ typedef struct s_philos
 	t_data			*data;
 }	t_philos;
 
+# define INT_MAX 2147483647
+
 //UTILS
 
-int				ft_atoi(const char *nptr);
+int				ft_atoi(const char *str, t_data *data);
 void			thread_create(t_data *data, t_philos *philos);
 void			philo_move_print(t_philos *fil);
 unsigned int	relative_time(t_data *data);
