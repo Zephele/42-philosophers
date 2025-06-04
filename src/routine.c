@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/29 09:54:45 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/06/04 11:57:55 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/06/04 15:00:13 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ static void	*philo_routine(void *arg)
 	t_philos	*fil;
 
 	fil = (t_philos *)arg;
-	usleep(10);
+	usleep(100);
 	while (!fil->data->someone_died && !fil->data->simulation_ended)
 	{
 		if (changes_die(fil) || (fil->data->notepme != -1

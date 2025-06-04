@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/02 10:14:45 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/06/04 12:54:35 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/06/04 15:00:46 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ static void	pick_forks_aux(t_philos *fil, int first_fork, int second_fork)
 static void	pick_forks(t_philos *fil, int left_fork, int right_fork)
 {
 	if (fil->id % 2 == 0)
-		pick_forks_aux(fil, left_fork, right_fork);
-	else
 		pick_forks_aux(fil, right_fork, left_fork);
+	else
+		pick_forks_aux(fil, left_fork, right_fork);
 }
