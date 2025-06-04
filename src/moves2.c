@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/02 10:14:45 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/06/04 15:00:46 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/06/04 17:36:13 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ void	taken_fork_eat(t_philos *fil)
 	if (fil->data->num_philos == 1)
 	{
 		pthread_mutex_lock(&forks[left_fork]);
+		change_status(fil, 1, 0, 0);
 		philo_move_print(fil);
 		smart_sleep(fil->data, fil->data->time_to_die);
 		pthread_mutex_unlock(&forks[left_fork]);

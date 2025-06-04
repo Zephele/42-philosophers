@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/08 12:47:54 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/06/04 17:06:40 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/06/04 17:36:34 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ void	*monitor(void *arg)
 		}
 		if (data->notepme != -1 && simulation_ended(data))
 			return (NULL);
-		usleep(10);
+		usleep(1);
 	}
 	return (NULL);
 }
