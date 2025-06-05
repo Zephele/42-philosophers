@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 14:34:18 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/06/04 12:46:23 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/06/05 12:16:22 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ int	ft_atoi(const char *str, t_data *data)
 	nbr = 0;
 	i = 0;
 	valorfinal = 1;
-	data->atoierror = 0;
 	if (str[i] == '-' || str[i] == '+')
 	{
 		if (str[i] == '-')

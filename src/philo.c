@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 11:15:14 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/06/05 11:24:43 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/06/05 12:16:36 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 static int	init_data(int argc, char *argv[], t_data *data)
 {
+	data->atoierror = 0;
 	data->num_philos = ft_atoi(argv[1], data);
 	data->num_forks = ft_atoi(argv[1], data);
 	data->time_to_die = ft_atoi(argv[2], data);
