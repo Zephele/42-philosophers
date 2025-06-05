@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 11:12:58 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/06/04 12:46:49 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/06/05 11:12:54 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,5 +76,9 @@ void			*monitor(void *arg);
 void			smart_sleep(t_data *data, long duration);
 int				changes_die(t_philos *fil);
 void			philo_eat(t_philos *fil);
+
+//CHECKERS
+int				errors_print(t_data *data);
+int				check_args(int argc, char *argv[]);
 
 #endif

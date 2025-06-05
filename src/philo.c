@@ -6,13 +6,11 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 11:15:14 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/06/04 12:47:09 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/06/05 11:24:43 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/philo.h"
-
-static int	errors_print(t_data *data);
 
 static int	init_data(int argc, char *argv[], t_data *data)
 {
@@ -23,7 +21,8 @@ static int	init_data(int argc, char *argv[], t_data *data)
 	data->time_to_sleep = ft_atoi(argv[4], data);
 	if (argc == 6)
 		data->notepme = ft_atoi(argv[5], data);
-	if (data->notepme < 0 || data->atoierror == 1)
+	if (data->notepme < 0 || data->atoierror == 1
+		|| check_args(argc - 1, argv) == -1)
 	{
 		ft_printf("Error in the arguments\n");
 		return (1);
@@ -88,19 +87,6 @@ static int	alloc_data_philos(t_data **data, t_philos **philos,
 	return (0);
 }
 
-static int	errors_print(t_data *data)
-{
-	if (data->num_forks < 0 || data->time_to_die < 0 || data->time_to_eat < 0
-		|| data->time_to_sleep < 0 || data->num_philos < 1)
-	{
-		ft_printf("Error in the arguments\n");
-		return (1);
-	}
-	if (data->notepme == 0)
-		return (1);
-	return (0);
-}
-
 int	main(int argc, char *argv[])
 {
 	t_data		*data;
@@ -110,7 +96,7 @@ int	main(int argc, char *argv[])
 	i = -1;
 	data = NULL;
 	philos = NULL;
-	if (argc != 5 && argc != 6)
+	if ((argc != 5 && argc != 6))
 	{
 		ft_printf("SyntaxError\n");
 		return (-1);

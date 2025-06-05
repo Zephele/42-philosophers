@@ -1,7 +1,8 @@
 NAME		= philo
 FT_PRINTF	= ft_printf.a
 SRCS		= ./src/philo.c ./src/utils.c ./src/routine.c ./src/moves.c \
-				./src/time.c ./src/monitor.c ./src/monitor2.c ./src/moves2.c
+				./src/time.c ./src/monitor.c ./src/monitor2.c ./src/moves2.c \
+				./src/checkers.c
 OBJC		= $(patsubst ./src/%.c, $(OBJ_DIR)/%.o, $(SRCS))
 OBJ_DIR		= obj
 CC			= cc
