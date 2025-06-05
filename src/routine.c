@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/29 09:54:45 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/06/04 17:35:50 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/06/05 10:27:46 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,8 @@ static void	*philo_routine(void *arg)
 				&& fil->meals_eaten >= fil->data->notepme))
 			break ;
 		taken_fork_eat(fil);
-		if (fil->data->num_philos == 1 || changes_die(fil) || (fil->data->notepme != -1
+		if (fil->data->num_philos == 1 || changes_die(fil)
+			|| (fil->data->notepme != -1
 				&& fil->meals_eaten >= fil->data->notepme))
 			break ;
 		philo_sleep(fil);
