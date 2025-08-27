@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/08 12:47:54 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/06/04 17:36:34 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/08/27 14:42:56 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ static int	check_philosopher_death(t_philos *fil, long time_since_last_meal)
 	int	died;
 
 	died = 0;
+	if (fil->data->notepme != -1 && fil->meals_eaten >= fil->data->notepme)
+		return (0);
 	if (time_since_last_meal > fil->data->time_to_die)
 	{
 		pthread_mutex_lock(&fil->data->death_mutex);

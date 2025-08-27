@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 11:15:14 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/06/05 12:16:36 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/08/27 15:03:42 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ static int	init_data(int argc, char *argv[], t_data *data)
 	data->time_to_die = ft_atoi(argv[2], data);
 	data->time_to_eat = ft_atoi(argv[3], data);
 	data->time_to_sleep = ft_atoi(argv[4], data);
+	data->notepme = 0;
 	if (argc == 6)
 		data->notepme = ft_atoi(argv[5], data);
 	if (data->notepme < 0 || data->atoierror == 1
