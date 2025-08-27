@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/29 14:26:47 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/06/04 12:50:24 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/08/27 17:52:18 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,5 +55,5 @@ void	philo_think(t_philos *fil)
 {
 	change_status(fil, 0, 0, 0);
 	philo_move_print(fil);
-	usleep(10);
+	usleep(500);
 }
